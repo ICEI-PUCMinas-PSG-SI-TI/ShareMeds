@@ -14,7 +14,6 @@ body {
 
 .container {
     min-height: 100vh;
-    border-left: 26px solid #222;
     display: flex;
     justify-content: center;
     align-items: center;
@@ -132,7 +131,6 @@ h1 {
 
 @media (max-width: 600px) {
     .container {
-        border-left: 12px solid #222;
         padding: 30px 15px;
     }
 
