@@ -12,12 +12,12 @@
   </header>
 
   <main>
-    <a class="btn claro pequeno voltar" href="#" data-grupo>← Início</a>
+    <a class="btn claro pequeno voltar" href="menu.html" data-grupo>← Início</a>
     <h1 id="titulo-pagina" style="text-decoration:none">Nova solicitação</h1>
-    <p class="subtitulo" id="subtitulo">Medicamento: <strong id="nome-medicamento">—</strong></p>
+    <p class="subtitulo" id="subtitulo">Medicamento: <strong id="nome-medicamento">Nenhum selecionado</strong></p>
 
     <form class="form" id="form-solicitacao" novalidate>
-      <p class="aviso-medicamento" id="aviso-medicamento" hidden>Nenhum medicamento selecionado. Escolha o medicamento na tela Buscar antes de fazer a solicitação.</p>
+      <span id="aviso-medicamento"></span>
       <input type="hidden" id="medicamento">
       <div class="erro" id="erro-medicamento" hidden></div>
 

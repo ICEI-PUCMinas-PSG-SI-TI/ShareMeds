@@ -42,11 +42,3 @@ function escapar(texto) {
 
 // Links de menu que pertencem a outros integrantes do grupo.
 // Usa delegação de evento, então também vale para botões criados depois pelo JavaScript.
-function ligarMenusDoGrupo() {
-  document.addEventListener("click", (e) => {
-    const el = e.target.closest("[data-grupo]");
-    if (!el) return;
-    e.preventDefault();
-    mostrarAviso("Funcionalidade desenvolvida por outro integrante do grupo.");
-  });
-}

@@ -1,3 +1,12 @@
+function solicitar(medicamento, hospital) {
+                const params = new URLSearchParams({
+                    medicamento,
+                    hospital
+                });
+
+                window.location.href =
+                    "solicitacao.html?" + params.toString();
+            }
 const medicamentos = [
     {
         nome: "Dipirona injetável",
@@ -63,7 +72,7 @@ function renderizarMedicamentos() {
         botao.className = "btn-solicitar";
         botao.textContent = "Solicitar";
         botao.addEventListener("click", () => {
-            alert(`Solicitação do medicamento: ${medicamento.nome}`);
+            solicitar(medicamento.nome, medicamento.hospital);
         });
 
         item.append(informacoes, botao);

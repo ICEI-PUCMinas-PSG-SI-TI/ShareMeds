@@ -2,7 +2,21 @@
 const form = document.getElementById("form-solicitacao");
 const campos = ["medicamento", "quantidade", "unidade", "modalidade", "urgencia", "justificativa"];
 let editandoId = null;   // null = criando; número = editando
-let solicitacoes = [];
+window.addEventListener("load", async () => {
+const params = new URLSearchParams(window.location.search);
+const id = params.get("id");
+ 
+if (!id) return;
+ 
+const response = await fetch(
+`http://localhost:3000/solicitacoes/${nomedoMedicamento}`
+);
+ 
+let solicitacoes = await response.json();
+ 
+
+});
+
 const nomes = { emprestimo: "Empréstimo", doacao: "Doação", alta: "Alta", media: "Média", baixa: "Baixa" };
 
 // O medicamento (e o hospital) são escolhidos na tela Buscar e chegam pela URL.
@@ -171,4 +185,17 @@ document.getElementById("btn-cancelar").addEventListener("click", () => {
 });
 
 // Links de menu que pertencem a outros integrantes do grupo
-ligarMenusDoGrupo();
+window.addEventListener("load", () => {
+  const params = new URLSearchParams(window.location.search);
+
+  const medicamento = params.get("medicamento");
+  const hospital = params.get("hospital");
+
+  if (medicamento) {
+  //  document.getElementById("medicamento-selecionado")
+    //  .textContent = medicamento;
+  }
+  if (hospital) {
+    console.log("Hospital origem:", hospital);
+  }
+});

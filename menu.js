@@ -166,4 +166,3 @@ document.getElementById("btn-atualizar").addEventListener("click", async () => {
 });
 
 // Links de menu que pertencem a outros integrantes do grupo
-ligarMenusDoGrupo();

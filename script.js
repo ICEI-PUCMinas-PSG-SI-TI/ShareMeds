@@ -58,7 +58,7 @@ if (formularioCadastro) {
 
         alert("Cadastro realizado com sucesso!");
 
-        window.location.href = "loguin.html";
+        window.location.href = "login.html";
     });
 }
 
@@ -83,6 +83,7 @@ if (formularioLogin) {
 
         if (usuario) {
             alert("Login realizado com sucesso! Bem-vindo(a), " + usuario.nome + ".");
+            window.location.href = "menu.html";
         } else {
             alert("E-mail ou senha incorretos!");
         }

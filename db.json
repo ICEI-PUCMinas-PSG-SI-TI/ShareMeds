@@ -1,0 +1,159 @@
+{
+  "ofertarExcedente": [
+    {
+      "id": "1",
+      "medicamento": "Ibuprofeno (500 mg)",
+      "dataDeValidade": "15 dias",
+      "quantidadeDisponível": "15 caixas"
+    },
+    {
+      "id": "2",
+      "medicamento": "Dipirona (500 mg)",
+      "dataDeValidade": "20 dias",
+      "quantidadeDisponível": "30 caixas"
+    },
+    {
+      "id": "3",
+      "medicamento": "Amoxicilina (500 mg)",
+      "dataDeValidade": "10 dias",
+      "quantidadeDisponível": "8 caixas"
+    },
+    {
+      "id": "4",
+      "medicamento": "Soro Fisiológico 0,9% (500 ml)",
+      "dataDeValidade": "30/12/2026",
+      "quantidadeDisponível": "40 frascos"
+    },
+    {
+      "id": "5",
+      "medicamento": "Paracetamol (750 mg)",
+      "dataDeValidade": "25 dias",
+      "quantidadeDisponível": "12 caixas"
+    },
+    {
+      "medicamento": "Amoxilina",
+      "dataDeValidade": "5 dias",
+      "quantidadeDisponível": "4 caixas",
+      "id": "tVBjpjkIqs0"
+    }
+  ],
+  "pedidos": [
+    {
+      "id": "1",
+      "medicamento": "Dipirona (500 mg)",
+      "hospital": "Hosp. Seguro",
+      "status": "Em análise"
+    },
+    {
+      "id": "2",
+      "medicamento": "Soro Fisiológico 0,9% (500 ml)",
+      "hospital": "Hosp. Vida Longa",
+      "status": "Aceito"
+    },
+    {
+      "id": "3",
+      "medicamento": "Insulina NHP (100 UI/ml)",
+      "hospital": "Hosp. Seguro",
+      "status": "Recusada"
+    }
+  ],
+  "medicamentos": [
+    {
+      "nome": "Dipirona injetável",
+      "dosagem": "1 g",
+      "hospital": "Hospital Terraço",
+      "validade": "04/2027",
+      "id": "Tr53owuckpk"
+    },
+    {
+      "nome": "Dipirona Monoidratada Solução oral",
+      "dosagem": "500mg",
+      "hospital": "Hospital Seguro",
+      "validade": "11/2027",
+      "id": "uRF5UUjRESQ"
+    }
+  ],
+  "hospitais": [
+    {
+      "nome": "Hospital Terraço",
+      "endereco": "Rua das Flores, 123",
+      "telefone": "(11) 1234-5678",
+      "id": "yd5cv05AyOg"
+    },
+    {
+      "nome": "Hospital Seguro",
+      "endereco": "Avenida da Saúde, 456",
+      "telefone": "(11) 9876-5432",
+      "id": "ainVd84wnNY"
+    }
+  ],
+  "solicitacoes": [
+    {
+      "id": "1",
+      "medicamento": "Dipirona (500 mg)",
+      "hospital": "Hosp. Seguro",
+      "status": "Em análise"
+    },
+    {
+      "medicamento": "Dipirona injetável",
+      "quantidade": 20,
+      "unidade": "ampolas",
+      "modalidade": "emprestimo",
+      "urgencia": "alta",
+      "justificativa": "<span id=\"medicamento-selecionado\">nenhum selecionado</span>",
+      "status": "Em análise",
+      "data": "2026-12-01",
+      "hospital": "Hospital Terraço",
+      "id": "mV1LqxYEplo"
+    },
+    {
+      "medicamento": "Dipirona injetável",
+      "quantidade": 29,
+      "unidade": "caixas",
+      "modalidade": "emprestimo",
+      "urgencia": "media",
+      "justificativa": "<span id=\"medicamento-selecionado\">nenhum selecionado</span>",
+      "status": "Em análise",
+      "data": "2026-12-01",
+      "hospital": "Hospital Terraço",
+      "id": "hxJQnSx3Nnk"
+    },
+    {
+      "medicamento": "Dipirona injetável",
+      "quantidade": 30,
+      "unidade": "ampolas",
+      "modalidade": "emprestimo",
+      "urgencia": "media",
+      "justificativa": "corpo-solicitacoes",
+      "status": "Em análise",
+      "data": "2026-12-01",
+      "hospital": "Hospital Terraço",
+      "id": "VHjXdN0raCc"
+    },
+    {
+      "medicamento": "Dipirona injetável",
+      "quantidade": 20,
+      "unidade": "caixas",
+      "modalidade": "doacao",
+      "urgencia": "media",
+      "justificativa": "corpo-solicitacoes",
+      "status": "Em análise",
+      "data": "2026-12-01",
+      "hospital": "Hospital Terraço",
+      "id": "oWY3GDPlFmI"
+    },
+    {
+      "medicamento": "Dipirona injetável",
+      "quantidade": 10,
+      "unidade": "caixas",
+      "modalidade": "emprestimo",
+      "urgencia": "media",
+      "justificativa": "let solicitacoes = [];",
+      "status": "Em análise",
+      "data": "2026-12-01",
+      "hospital": "Hospital Terraço",
+      "id": "SYgHGIBDmEk"
+    }
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
+}
