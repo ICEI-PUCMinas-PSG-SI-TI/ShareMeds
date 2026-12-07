@@ -1,12 +1,12 @@
 // ShareMeds - Ofertar excedente (Cadastro de Informações - CRUD)
 // Os dados ficam no JSONServer (API REST), na coleção "ofertarExcedente".
 //   CREATE -> POST   | READ -> GET   | UPDATE -> PUT   | DELETE -> DELETE
-const API_URL = "http://localhost:3000/ofertarExcedente";
 const CAMPO_QTD = "quantidadeDisponível"; // nome da chave no JSON (conforme o planejamento)
 
 let ofertas = [];          // cópia local dos registros do servidor
 let editandoId = null;     // id da oferta em edição (null = modo cadastro)
 let ordemAtual = "id";     // critério de ordenação da tabela
+let hospitalAtual = null;
 
 const form = document.getElementById("formOfertarExcedentes");
 const elBtnEnviar = document.getElementById("btnEnviar");
@@ -65,16 +65,29 @@ const MSG_API = "Não foi possível comunicar com o servidor. Verifique se o JSO
 // ---------- READ: busca e exibe as ofertas ----------
 async function carregarOfertas() {
   try {
-    const resposta = await fetch(API_URL);
-    if (!resposta.ok) throw new Error("Erro HTTP " + resposta.status);
-    ofertas = await resposta.json();
+    const [hospitais, todasOfertas] = await Promise.all([
+      api("/hospitais"),
+      api("/ofertarExcedente")
+    ]);
+    hospitalAtual = await obterHospitalLogado(hospitais);
+    ofertas = todasOfertas.filter((oferta) => {
+      if (oferta.hospitalId) {
+        return String(oferta.hospitalId) === String(hospitalAtual.id);
+      }
+      return oferta.hospital === hospitalAtual.nome;
+    });
     renderizarTabela();
   } catch (erro) {
     console.error(erro);
     ofertas = [];
     elCorpo.innerHTML = "";
     elVazio.textContent = "";
-    mostrarMensagem(MSG_API, "falha");
+    mostrarMensagem(
+      erro.message === "Hospital do usuário não encontrado."
+        ? "Entre com um usuário associado a um hospital para gerenciar ofertas."
+        : MSG_API,
+      "falha"
+    );
   }
 }
 
@@ -123,6 +136,11 @@ async function enviarOferta(evento) {
   evento.preventDefault();
   mostrarMensagem("");
 
+  if (!hospitalAtual) {
+    mostrarMensagem("Não foi possível identificar o hospital do usuário.", "falha");
+    return;
+  }
+
   if (!validarFormulario()) {
     mostrarMensagem("Corrija os campos destacados antes de enviar.", "falha");
     return;
@@ -130,22 +148,24 @@ async function enviarOferta(evento) {
 
   const oferta = {
     medicamento: campos.medicamento.value.trim(),
-    dataDeValidade: campos.dataDeValidade.value.trim()
+    dataDeValidade: campos.dataDeValidade.value.trim(),
+    hospitalId: hospitalAtual.id,
+    hospital: hospitalAtual.nome
   };
   oferta[CAMPO_QTD] = campos.quantidadeDisponivel.value.trim();
 
   const editando = editandoId !== null;
-  const url = editando ? API_URL + "/" + encodeURIComponent(editandoId) : API_URL;
+  const caminho = editando
+    ? "/ofertarExcedente/" + encodeURIComponent(editandoId)
+    : "/ofertarExcedente";
   if (editando) oferta.id = editandoId;
 
   elBtnEnviar.disabled = true;
   try {
-    const resposta = await fetch(url, {
+    await api(caminho, {
       method: editando ? "PUT" : "POST",
-      headers: { "Content-Type": "application/json" },
       body: JSON.stringify(oferta)
     });
-    if (!resposta.ok) throw new Error("Erro HTTP " + resposta.status);
     sairDoModoEdicao();
     form.reset();
     limparErros();
@@ -185,8 +205,7 @@ async function excluirOferta(id) {
   const o = ofertas.find(function (x) { return String(x.id) === String(id); });
   if (!o || !confirm("Excluir a oferta de \"" + o.medicamento + "\"?")) return;
   try {
-    const resposta = await fetch(API_URL + "/" + encodeURIComponent(id), { method: "DELETE" });
-    if (!resposta.ok) throw new Error("Erro HTTP " + resposta.status);
+    await api("/ofertarExcedente/" + encodeURIComponent(id), { method: "DELETE" });
     if (String(editandoId) === String(id)) { sairDoModoEdicao(); form.reset(); limparErros(); }
     await carregarOfertas();
     mostrarMensagem("Oferta excluída.", "sucesso");

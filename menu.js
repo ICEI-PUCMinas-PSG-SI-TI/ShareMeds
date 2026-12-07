@@ -1,5 +1,5 @@
 // Tela: Início (apresentação de informações vindas do JSON Server)
-// Coleções usadas: hospital, estoque, excedentes e notificacoes
+// Coleções usadas: hospitais, estoque, ofertarExcedente e notificacoes
 let estoque = [];
 let excedentes = [];
 let notificacoes = [];
@@ -15,32 +15,110 @@ window.addEventListener("load", async () => {
 
 // READ: busca tudo de uma vez e redesenha a tela
 async function carregarTudo() {
+  let parcial = false;
+  let hospital;
+
   try {
-    const [hospital, est, exc, notif] = await Promise.all([
-      api("/hospital"),
-      api("/estoque"),
-      api("/excedentes"),
-      api("/notificacoes"),
+    const [ofertas, hospitais] = await Promise.all([
+      api("/ofertarExcedente"),
+      api("/hospitais"),
     ]);
-    estoque = est;
-    excedentes = exc;
-    notificacoes = notif;
-    desenharHospital(hospital);
-    desenharEstoqueBaixo();
+    hospital = await obterHospitalLogado(hospitais);
+    excedentes = ofertas
+      .filter(
+        (oferta) =>
+          oferta.hospitalId &&
+          String(oferta.hospitalId) !== String(hospital.id)
+      )
+      .map((oferta) => {
+        const validade = converterValidade(oferta.dataDeValidade);
+        const quantidade = String(oferta.quantidadeDisponível).match(
+          /^\s*(\d+)\s*(.*?)\s*$/
+        );
+        const hospitalOferta = hospitais.find(
+          (item) => String(item.id) === String(oferta.hospitalId)
+        );
+
+        return {
+          medicamento: oferta.medicamento,
+          hospital: hospitalOferta && hospitalOferta.nome,
+          hospitalId: oferta.hospitalId,
+          vencimento: validade,
+          quantidade: quantidade ? Number(quantidade[1]) : 0,
+          unidade: quantidade && quantidade[2] ? quantidade[2] : "unidades",
+        };
+      })
+      .filter((oferta) => oferta.hospital && oferta.vencimento);
     desenharExcedentes();
-    desenharNotificacoes();
-    const agora = new Date().toLocaleTimeString("pt-BR");
-    document.getElementById("ultima-atualizacao").textContent = "Atualizado às " + agora;
   } catch (erro) {
     console.error(erro);
     document.getElementById("ultima-atualizacao").textContent = "Sem conexão com a API";
-    mostrarAviso("Não foi possível carregar os dados. O JSON Server está rodando?");
+    mostrarAviso("Não foi possível carregar as ofertas deste hospital.");
+    return false;
   }
+
+  try {
+    const listaEstoque = await api("/estoque");
+    estoque = listaEstoque.filter((medicamento) =>
+      medicamento.hospitalId
+        ? String(medicamento.hospitalId) === String(hospital.id)
+        : medicamento.hospital === hospital.nome
+    );
+    desenharEstoqueBaixo();
+  } catch (erro) {
+    console.error(erro);
+    parcial = true;
+    estoque = [];
+    document.getElementById("lista-estoque-baixo").innerHTML =
+      '<p class="vazio">Não foi possível carregar o estoque.</p>';
+  }
+
+  try {
+    notificacoes = await api("/notificacoes");
+    desenharNotificacoes();
+  } catch (erro) {
+    console.error(erro);
+    parcial = true;
+    notificacoes = [];
+    desenharNotificacoes();
+  }
+
+  desenharHospital(hospital);
+  const agora = new Date().toLocaleTimeString("pt-BR");
+  document.getElementById("ultima-atualizacao").textContent =
+    (parcial ? "Atualizado parcialmente às " : "Atualizado às ") + agora;
+  return !parcial;
+}
+
+function converterValidade(valor) {
+  const texto = String(valor || "").trim();
+  const iso = texto.match(/^(\d{4})-(\d{2})/);
+  if (iso) return iso[1] + "-" + iso[2];
+
+  const dataCompleta = texto.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/);
+  if (dataCompleta) {
+    return dataCompleta[3] + "-" + dataCompleta[2].padStart(2, "0");
+  }
+
+  const mesAno = texto.match(/^(\d{1,2})\/(\d{4})$/);
+  if (mesAno) return mesAno[2] + "-" + mesAno[1].padStart(2, "0");
+
+  const dias = texto.match(/(\d+)\s*dias?/i);
+  if (dias) {
+    const vencimento = new Date();
+    vencimento.setHours(12, 0, 0, 0);
+    vencimento.setDate(vencimento.getDate() + Number(dias[1]));
+    return vencimento.toISOString().slice(0, 7);
+  }
+
+  return "";
 }
 
 // ---------- Meu hospital ----------
 function desenharHospital(hospital) {
-  const abaixo = estoque.filter((m) => m.quantidade <= m.estoqueMinimo).length;
+  const abaixo = estoque.filter((m) =>
+    Number(m.quantidade) <= Number(m.estoqueMinimo)
+  ).length;
   document.getElementById("nome-hospital").textContent = hospital.nome;
   document.getElementById("resumo-hospital").textContent =
     estoque.length + " medicamentos no estoque · " + abaixo + " abaixo do mínimo";
@@ -49,8 +127,8 @@ function desenharHospital(hospital) {
 // ---------- Estoque baixo / faltantes ----------
 function desenharEstoqueBaixo() {
   const baixos = estoque
-    .filter((m) => m.quantidade <= m.estoqueMinimo)
-    .sort((a, b) => a.quantidade - b.quantidade);
+    .filter((m) => Number(m.quantidade) <= Number(m.estoqueMinimo))
+    .sort((a, b) => Number(a.quantidade) - Number(b.quantidade));
   const caixa = document.getElementById("lista-estoque-baixo");
   if (baixos.length === 0) {
     caixa.innerHTML = '<p class="vazio">Nenhum medicamento abaixo do estoque mínimo.</p>';
@@ -58,16 +136,23 @@ function desenharEstoqueBaixo() {
   }
   caixa.innerHTML = baixos
     .map((m) => {
-      const situacao = m.quantidade === 0
+      const situacao = Number(m.quantidade) === 0
         ? "Fora de estoque"
         : m.quantidade + " " + m.unidade + " no estoque · mínimo " + m.estoqueMinimo;
-      const percentual = Math.min(100, Math.round((m.quantidade / m.estoqueMinimo) * 100));
+      const percentual = Number(m.estoqueMinimo) > 0
+        ? Math.min(100, Math.round((Number(m.quantidade) / Number(m.estoqueMinimo)) * 100))
+        : 0;
+      const parametros = new URLSearchParams({
+        medicamento: String(m.medicamento),
+      });
+      if (m.unidade) parametros.set("unidade", String(m.unidade));
+      const linkSolicitacao = "solicitacao.html?" + parametros.toString();
       return `<div class="item">
         <div class="nome">${escapar(m.medicamento)}
           <small>${escapar(situacao)}</small>
           <div class="barra" title="${percentual}% do estoque mínimo"><span style="width:${percentual}%"></span></div>
         </div>
-        <a class="btn pequeno" href="#" data-grupo>Buscar</a>
+        <a class="btn pequeno" href="${escapar(linkSolicitacao)}">Buscar</a>
       </div>`;
     })
     .join("");
@@ -90,7 +175,12 @@ function descreverVencimento(meses) {
 
 // Link que leva para a tela Nova solicitação já com o medicamento escolhido
 function linkSolicitar(e) {
-  const p = new URLSearchParams({ medicamento: e.medicamento, hospital: e.hospital, unidade: e.unidade });
+  const p = new URLSearchParams({
+    medicamento: e.medicamento,
+    hospital: e.hospital,
+    hospitalId: e.hospitalId,
+    unidade: e.unidade,
+  });
   return "solicitacao.html?" + p.toString();
 }
 
@@ -161,8 +251,9 @@ document.getElementById("btn-ver-notificacoes").addEventListener("click", () => 
 
 // EVENTO 6: onclick - atualização manual
 document.getElementById("btn-atualizar").addEventListener("click", async () => {
-  await carregarTudo();
-  mostrarAviso("Dados atualizados.");
+  if (await carregarTudo()) {
+    mostrarAviso("Dados atualizados.");
+  }
 });
 
 // Links de menu que pertencem a outros integrantes do grupo

@@ -10,6 +10,25 @@ async function api(caminho, opcoes = {}) {
   return resp.status === 204 ? null : resp.json();
 }
 
+async function obterHospitalLogado(hospitais) {
+  const usuario = JSON.parse(
+    sessionStorage.getItem("usuarioLogado") || "null"
+  );
+  if (!usuario || !usuario.hospital) {
+    throw new Error("Hospital do usuário não encontrado.");
+  }
+
+  const lista = hospitais || await api("/hospitais");
+  const hospital = usuario.hospitalId
+    ? lista.find((item) => String(item.id) === String(usuario.hospitalId))
+    : lista.find((item) => item.nome === usuario.hospital);
+
+  if (!hospital) {
+    throw new Error("Hospital do usuário não encontrado.");
+  }
+  return hospital;
+}
+
 function mostrarAviso(texto) {
   let t = document.getElementById("toast");
   if (!t) {

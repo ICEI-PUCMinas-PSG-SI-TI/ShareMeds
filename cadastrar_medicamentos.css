@@ -60,6 +60,18 @@
             line-height: 1.25;
         }
 
+        .hospital-atual,
+        .mensagem-cadastro {
+            margin: 0 0 16px;
+            font-size: 16px;
+        }
+
+        .mensagem-cadastro {
+            min-height: 1.4em;
+            margin-top: 14px;
+            color: #333;
+        }
+
         .form-card {
             min-height: 360px;
             padding: 34px 44px 30px;
@@ -120,6 +132,11 @@
 
         .btn-acao:hover {
             background: #222;
+        }
+
+        .btn-acao:disabled {
+            opacity: .6;
+            cursor: wait;
         }
 
         @media (max-width: 700px) {

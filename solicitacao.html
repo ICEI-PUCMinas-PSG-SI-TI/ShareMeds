@@ -23,6 +23,13 @@
 
       <div class="linha">
         <div>
+          <label for="hospitalDestinoId">Hospital que receberá a solicitação</label>
+          <select id="hospitalDestinoId" required aria-describedby="erro-hospitalDestinoId">
+            <option value="">Selecione o hospital de destino</option>
+          </select>
+          <div class="erro" id="erro-hospitalDestinoId"></div>
+        </div>
+        <div>
           <label for="quantidade">Quantidade</label>
           <input id="quantidade" type="number" min="1" placeholder="ex: 20">
           <div class="erro" id="erro-quantidade"></div>

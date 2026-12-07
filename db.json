@@ -35,6 +35,20 @@
       "dataDeValidade": "5 dias",
       "quantidadeDisponível": "4 caixas",
       "id": "tVBjpjkIqs0"
+    },
+    {
+      "medicamento": "Rivotril",
+      "dataDeValidade": "10 dias",
+      "quantidadeDisponível": "2 caixas",
+      "id": "57hjZdAU_aM"
+    },
+    {
+      "medicamento": "Ibuprofeno",
+      "dataDeValidade": "10 dias",
+      "hospitalId": "yd5cv05AyOg",
+      "hospital": "Hospital Terraço",
+      "quantidadeDisponível": "15 caixas",
+      "id": "ntZ9w3caLzk"
     }
   ],
   "pedidos": [
@@ -42,18 +56,21 @@
       "id": "1",
       "medicamento": "Dipirona (500 mg)",
       "hospital": "Hosp. Seguro",
+      "hospitalId": "ainVd84wnNY",
       "status": "Em análise"
     },
     {
       "id": "2",
       "medicamento": "Soro Fisiológico 0,9% (500 ml)",
       "hospital": "Hosp. Vida Longa",
+      "hospitalId": "hospital-vida-longa",
       "status": "Aceito"
     },
     {
       "id": "3",
       "medicamento": "Insulina NHP (100 UI/ml)",
       "hospital": "Hosp. Seguro",
+      "hospitalId": "ainVd84wnNY",
       "status": "Recusada"
     }
   ],
@@ -73,6 +90,78 @@
       "id": "uRF5UUjRESQ"
     }
   ],
+  "estoque": [
+    {
+      "medicamento": "Dipirona 500 mg",
+      "validade": "2027-12-31",
+      "quantidade": 8,
+      "unidade": "caixas",
+      "estoqueMinimo": 20,
+      "hospitalId": "yd5cv05AyOg",
+      "hospital": "Hospital Terraço",
+      "id": "onx-rB61Ma4"
+    },
+    {
+      "medicamento": "Paracetamol 750 mg",
+      "validade": "2027-09-30",
+      "quantidade": 12,
+      "unidade": "caixas",
+      "estoqueMinimo": 25,
+      "hospitalId": "yd5cv05AyOg",
+      "hospital": "Hospital Terraço",
+      "id": "BsAOREMp6v0"
+    },
+    {
+      "medicamento": "Amoxicilina 500 mg",
+      "validade": "2027-10-31",
+      "quantidade": 10,
+      "unidade": "caixas",
+      "estoqueMinimo": 20,
+      "hospitalId": "yd5cv05AyOg",
+      "hospital": "Hospital Terraço",
+      "id": "KgZo-mJzS9Y"
+    },
+    {
+      "medicamento": "Ibuprofeno 400 mg",
+      "validade": "2028-01-31",
+      "quantidade": 50,
+      "unidade": "caixas",
+      "estoqueMinimo": 20,
+      "hospitalId": "yd5cv05AyOg",
+      "hospital": "Hospital Terraço",
+      "id": "FIpKh5zt0GM"
+    },
+    {
+      "medicamento": "Loratadina 10 mg",
+      "validade": "2027-11-30",
+      "quantidade": 40,
+      "unidade": "caixas",
+      "estoqueMinimo": 15,
+      "hospitalId": "yd5cv05AyOg",
+      "hospital": "Hospital Terraço",
+      "id": "pcEr_Yd54II"
+    },
+    {
+      "medicamento": "Dipirona 500 mg",
+      "validade": "2029-02-01",
+      "quantidade": 10,
+      "unidade": "caixas",
+      "estoqueMinimo": 10,
+      "hospitalId": "ainVd84wnNY",
+      "hospital": "Hospital Seguro",
+      "id": "YFzUi6ifdEc"
+    },
+    {
+      "medicamento": "Dipirona 500 mg",
+      "validade": "2029-02-01",
+      "quantidade": 40,
+      "unidade": "caixas",
+      "estoqueMinimo": 20,
+      "hospitalId": "yd5cv05AyOg",
+      "hospital": "Hospital Terraço",
+      "id": "XuQCxoels5M"
+    }
+  ],
   "hospitais": [
     {
       "nome": "Hospital Terraço",
@@ -85,21 +174,17 @@
       "endereco": "Avenida da Saúde, 456",
       "telefone": "(11) 9876-5432",
       "id": "ainVd84wnNY"
+    },
+    {
+      "nome": "Hospital Vida Longa",
+      "id": "hospital-vida-longa"
+    },
+    {
+      "nome": "Hospital Marinha",
+      "id": "hospital-marinha"
     }
   ],
   "solicitacoes": [
-    {
-      "medicamento": "Dipirona injetável",
-      "quantidade": 20,
-      "unidade": "ampolas",
-      "modalidade": "emprestimo",
-      "urgencia": "alta",
-      "justificativa": "<span id=\"medicamento-selecionado\">nenhum selecionado</span>",
-      "status": "Em análise",
-      "data": "2026-12-01",
-      "hospital": "Hospital Terraço",
-      "id": "mV1LqxYEplo"
-    },
     {
       "medicamento": "Dipirona injetável",
       "quantidade": 29,
@@ -110,18 +195,20 @@
       "status": "Em análise",
       "data": "2026-12-01",
       "hospital": "Hospital Terraço",
+      "hospitalId": "yd5cv05AyOg",
       "id": "hxJQnSx3Nnk"
     },
     {
       "medicamento": "Dipirona injetável",
-      "quantidade": 30,
+      "quantidade": "30",
       "unidade": "ampolas",
       "modalidade": "emprestimo",
-      "urgencia": "media",
+      "urgencia": "baixa",
       "justificativa": "corpo-solicitacoes",
       "status": "Em análise",
-      "data": "2026-12-01",
+      "data": "2026-12-06",
       "hospital": "Hospital Terraço",
+      "hospitalId": "yd5cv05AyOg",
       "id": "VHjXdN0raCc"
     },
     {
@@ -134,6 +221,7 @@
       "status": "Em análise",
       "data": "2026-12-01",
       "hospital": "Hospital Terraço",
+      "hospitalId": "yd5cv05AyOg",
       "id": "oWY3GDPlFmI"
     },
     {
@@ -146,10 +234,69 @@
       "status": "Em análise",
       "data": "2026-12-01",
       "hospital": "Hospital Terraço",
+      "hospitalId": "yd5cv05AyOg",
       "id": "SYgHGIBDmEk"
+    },
+    {
+      "medicamento": "Dipirona injetável",
+      "quantidade": "29",
+      "unidade": "ampolas",
+      "modalidade": "doacao",
+      "urgencia": "media",
+      "justificativa": "Teste",
+      "hospitalId": "ainVd84wnNY",
+      "hospital": "Hospital Seguro",
+      "data": "2026-12-06",
+      "status": "Em análise",
+      "id": "Ou_a_F8QVls"
+    },
+    {
+      "medicamento": "Dipirona 500 mg",
+      "quantidade": "40",
+      "unidade": "caixas",
+      "modalidade": "emprestimo",
+      "urgencia": "alta",
+      "justificativa": "teste",
+      "hospitalId": "yd5cv05AyOg",
+      "hospital": "Hospital Terraço",
+      "hospitalDestinoId": "ainVd84wnNY",
+      "hospitalDestino": "Hospital Seguro",
+      "data": "2026-12-07",
+      "status": "Aceito",
+      "id": "0On0an22jS0"
+    },
+    {
+      "medicamento": "Ibuprofeno",
+      "quantidade": "30",
+      "unidade": "caixas",
+      "modalidade": "emprestimo",
+      "urgencia": "alta",
+      "justificativa": "Teste",
+      "hospitalId": "ainVd84wnNY",
+      "hospital": "Hospital Seguro",
+      "hospitalDestinoId": "yd5cv05AyOg",
+      "hospitalDestino": "Hospital Terraço",
+      "data": "2026-12-07",
+      "status": "Em análise",
+      "id": "tBB2FMHVFMI"
+    },
+    {
+      "medicamento": "Ibuprofeno",
+      "quantidade": "30",
+      "unidade": "caixas",
+      "modalidade": "emprestimo",
+      "urgencia": "media",
+      "justificativa": "",
+      "hospitalId": "ainVd84wnNY",
+      "hospital": "Hospital Seguro",
+      "hospitalDestinoId": "yd5cv05AyOg",
+      "hospitalDestino": "Hospital Terraço",
+      "data": "2026-12-07",
+      "status": "Em análise",
+      "id": "yJXYBKyEw6w"
     }
   ],
-  "medicamentosEmOutrosHospitais":[
+  "medicamentosEmOutrosHospitais": [
     {
       "id": "1",
       "medicamento": "Dipirona (500 mg)",
@@ -167,6 +314,35 @@
       "medicamento": "Insulina NHP (100 UI/ml)",
       "hospital": "Hosp. Seguro",
       "quantidadeDisponível": "20 frascos"
+    }
+  ],
+  "usuarios": [
+    {
+      "id": "89ZofnFN7uA"
+    },
+    {
+      "nome": "Artur Valente",
+      "crm": "38348238",
+      "hospital": "Hospital Seguro",
+      "email": "email@gmail.com",
+      "senha": "123456",
+      "id": "Wk2IwM6XYEA"
+    },
+    {
+      "nome": "Artur Valente",
+      "crm": "12ii2834",
+      "hospital": "Hospital Seguro",
+      "email": "valente@seguro.com.br",
+      "senha": "123455",
+      "id": "A3rxuhgGk24"
+    },
+    {
+      "nome": "Artur",
+      "crm": "12u3u83437",
+      "hospital": "Hospital Terraço",
+      "email": "terraco@gmail.com",
+      "senha": "123456",
+      "id": "CPeqS89t6GU"
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"

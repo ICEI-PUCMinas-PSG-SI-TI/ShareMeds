@@ -3,23 +3,22 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>ShareMeds - Meu hospital</title>
-  <link rel="stylesheet" href="css/style.css">
-  <link rel="stylesheet" href="css/meu-hospital.css">
+  <title>ShareMeds - Estoque do hospital</title>
+  <link rel="stylesheet" href="menu.css">
+  <link rel="stylesheet" href="meu-hospital.css">
 </head>
 <body>
   <header class="topo">
-    <a class="logo" href="inicio.html">ShareMeds</a>
+    <a class="logo" href="menu.html">ShareMeds</a>
     <nav>
-      <a href="#" data-grupo>Ofertar excedente</a>
-      <a href="#" data-grupo>Meus pedidos</a>
-      <a href="#" data-grupo>Pedidos recebidos</a>
+      <a href="menu.html">Início</a>
+      <a href="cadastrar_medicamentos.html">Cadastrar medicamento</a>
     </nav>
   </header>
 
   <main>
-    <a class="btn claro pequeno voltar" href="#" data-grupo>← Início</a>
-    <h1 style="text-decoration:none">Meu hospital</h1>
+    <a class="btn claro pequeno voltar" href="menu.html">← Início</a>
+    <h1>Estoque do hospital</h1>
     <p class="subtitulo" id="subtitulo">Estoque do Hospital “<span id="nome-hospital">—</span>”</p>
 
     <div class="filtros filtros-estoque">
@@ -31,11 +30,11 @@
     <div id="lista-estoque"><p class="vazio">Carregando...</p></div>
 
     <div class="rodape-card">
-      <a class="btn" href="#" data-grupo>Cadastrar medicamento</a>
+      <a class="btn" href="cadastrar_medicamentos.html">Cadastrar medicamento</a>
     </div>
   </main>
 
-  <script src="js/common.js"></script>
-  <script src="js/meu-hospital.js"></script>
+  <script src="common.js"></script>
+  <script src="meu-hospital.js"></script>
 </body>
 </html>

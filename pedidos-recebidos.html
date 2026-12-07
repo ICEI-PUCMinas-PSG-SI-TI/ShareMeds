@@ -30,69 +30,15 @@
             Medicamentos solicitados por outros hospitais
         </p>
 
-        <section class="lista-pedidos">
-
-            <!-- Primeiro pedido -->
-            <article class="pedido">
-
-                <div class="informacoes">
-                    <h2 class="medicamento">
-                        Amoxicilina (500 mg)
-                    </h2>
-
-                    <p class="detalhes">
-                        Hosp. Seguro - urgência alta - vencimento 1 mês
-                    </p>
-                </div>
-
-                <div class="acoes">
-
-                    <button class="btn aceitar"
-                        onclick="responderPedido(this, 'aceito')">
-                        Aceitar
-                    </button>
-
-                    <button class="btn recusar"
-                        onclick="responderPedido(this, 'recusado')">
-                        Recusar
-                    </button>
-
-                </div>
-
-            </article>
-
-            <!-- Segundo pedido -->
-            <article class="pedido">
-
-                <div class="informacoes">
-                    <h2 class="medicamento">
-                        Paracetamol (500 mg)
-                    </h2>
-
-                    <p class="detalhes">
-                        Hosp. Terraço - urgência média - vencimento 6 meses
-                    </p>
-                </div>
-
-                <div class="acoes">
-
-                    <button class="btn aceitar"
-                        onclick="responderPedido(this, 'aceito')">
-                        Aceitar
-                    </button>
-
-                    <button class="btn recusar"
-                        onclick="responderPedido(this, 'recusado')">
-                        Recusar
-                    </button>
-
-                </div>
-
-            </article>
-
+        <section class="lista-pedidos" id="lista-pedidos" aria-live="polite">
+            <p class="mensagem" id="mensagem-pedidos" role="status">
+                Carregando pedidos recebidos...
+            </p>
         </section>
 
     </main>
 
+    <script src="common.js"></script>
+    <script src="pedidos-recebidos.js"></script>
 </body>
 </html>

@@ -140,6 +140,12 @@
     font-weight: bold;
 }
 
+.status-pedido {
+    margin: 0;
+    font-size: 18px;
+    font-weight: bold;
+}
+
 .sucesso {
     color: #42633b;
 }
